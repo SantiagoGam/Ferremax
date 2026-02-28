@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FerreMax - Catálogo digital de ferretería. Cotiza tus productos fácilmente por WhatsApp.">
+    <meta name="keywords" content="ferretería, herramientas, construcción, cotización, WhatsApp">
+
+    <link rel="stylesheet" href="/Bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="/Styles/Style.css">
+
+    <link rel="icon" type="image/png" href="/Images/ImagenFerreMax.jpeg">
+    <title>FerreMax | Ferretería Digital</title>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar-container"></div>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="overlay"></div>
+
+        <div class="hero-content text-center">
+            <h1>Todo para tus proyectos en un solo lugar</h1>
+            <p>Explora nuestro catálogo digital y cotiza fácilmente por WhatsApp.</p>
+            <a href="/Productos/Herramientas/Martillo.html" class="btn-hero">
+                Ver Productos
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="seccion fondo-claro">
+        <h2 class="titulo-seccion text-center">Productos Populares</h2>
+
+        <div class="grid-productos-home">
+
+            <div class="card-producto-home">
+                <h5>Martillo Stanley 16 oz</h5>
+                <p class="precio-home">$25.000</p>
+                <a href="/Productos/Herramientas/Martillo.html" class="btn-ver">Ver producto</a>
+            </div>
+
+            <div class="card-producto-home">
+                <h5>Llave Ajustable 10"</h5>
+                <p class="precio-home">$30.000</p>
+                <a href="/Productos/Herramientas/Llave.html" class="btn-ver">Ver producto</a>
+            </div>
+
+            <div class="card-producto-home">
+                <h5>Cinta Métrica 8m</h5>
+                <p class="precio-home">$18.000</p>
+                <a href="/Productos/Herramientas/Cinta_Metrica.html" class="btn-ver">Ver producto</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="seccion">
+        <h2 class="titulo-seccion text-center">¿Cómo funciona?</h2>
+
+        <div class="grid-funcionamiento">
+            <div class="paso">
+                <span>1</span>
+                <p>Explora nuestro catálogo digital</p>
+            </div>
+            <div class="paso">
+                <span>2</span>
+                <p>Agrega productos al carrito</p>
+            </div>
+            <div class="paso">
+                <span>3</span>
+                <p>Envía tu cotización por WhatsApp</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final text-center">
+        <h2>¿Necesitas ayuda?</h2>
+        <p>Contáctanos directamente y recibe asesoría personalizada.</p>
+        <button onclick="openWhatsApp()" class="btn-cta">
+            Contactar por WhatsApp
+        </button>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<div id="footer-container"></div>
+<div id="whatsapp-container"></div>
+
+<!-- SCRIPTS -->
+<script src="/Bootstrap/js/bootstrap.bundle.js"></script>
+
+<script>
+function includeHTML(id, url, callback) {
+    fetch(url)
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById(id).innerHTML = html;
+            if (callback) callback();
+        });
+}
+
+includeHTML('navbar-container', '/Components/navbar.html', function () {
+
+    document.querySelectorAll('.megamenu').forEach(function (megamenu) {
+        const dropdownMenu = megamenu.querySelector('.dropdown-menu');
+        let menuTimeout;
+
+        function openMenu() {
+            clearTimeout(menuTimeout);
+            megamenu.classList.add('show');
+            dropdownMenu.classList.add('show');
+        }
+
+        function closeMenu() {
+            menuTimeout = setTimeout(() => {
+                megamenu.classList.remove('show');
+                dropdownMenu.classList.remove('show');
+            }, 50);
+        }
+
+        megamenu.addEventListener('mouseenter', openMenu);
+        megamenu.addEventListener('mouseleave', closeMenu);
+        dropdownMenu.addEventListener('mouseenter', openMenu);
+        dropdownMenu.addEventListener('mouseleave', closeMenu);
+    });
+
+});
+
+includeHTML('footer-container', '/Components/footer.html');
+includeHTML('whatsapp-container', '/Components/Whatsapp.html');
+
+function openWhatsApp() {
+    const phone = "573206825938";
+    const message = "Hola, quiero más información";
+    const encodedMessage = encodeURIComponent(message);
+
+    const isMobile = /android|iphone|ipad|iPod/i.test(navigator.userAgent);
+
+    const link = isMobile
+        ? `https://wa.me/${phone}?text=${encodedMessage}`
+        : `https://web.whatsapp.com/send?phone=${phone}&text=${encodedMessage}`;
+
+    window.open(link, '_blank');
+}
+</script>
+
+</body>
+</html>
