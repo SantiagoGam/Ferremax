@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrito - FerreMax</title>
+
+<link rel="stylesheet" href="/Bootstrap/css/bootstrap.css">
+<link rel="stylesheet" href="/Styles/Style.css">
+<link rel="stylesheet" href="/Styles/Carrito.css">
+<link rel="icon" type="image/png" href="/Images/ImagenFerreMax.jpeg">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar-container"></div>
+
+<!-- CONTENIDO -->
+<div class="container carrito-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="carrito-box">
+
+                <h2>Resumen de Cotización</h2>
+
+                <div id="lista-carrito"></div>
+
+                <div class="total-box" id="total"></div>
+
+                <button class="boton-whatsapp-ferremax" onclick="enviarWhatsApp()">
+                    Enviar Cotización por WhatsApp
+                </button>
+
+                <button class="boton-vaciar" onclick="vaciarCarrito()">
+                    Vaciar carrito
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer-container"></div>
+<div id="whatsapp-container"></div>
+
+<!-- SCRIPTS -->
+<script src="/Bootstrap/js/bootstrap.bundle.js"></script>
+<script src="/js/Carrito.js"></script>
+
+<script>
+/* ===== CARGA DE COMPONENTES ===== */
+function includeHTML(id, url, callback) {
+    fetch(url)
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById(id).innerHTML = html;
+            if (callback) callback();
+        });
+}
+
+includeHTML('navbar-container', '/Components/navbar.html', function () {
+
+    // Activar megamenú después de cargar navbar
+    document.querySelectorAll('.megamenu').forEach(function (megamenu) {
+        const dropdownMenu = megamenu.querySelector('.dropdown-menu');
+        let menuTimeout;
+
+        function openMenu() {
+            clearTimeout(menuTimeout);
+            megamenu.classList.add('show');
+            dropdownMenu.classList.add('show');
+        }
+
+        function closeMenu() {
+            menuTimeout = setTimeout(() => {
+                megamenu.classList.remove('show');
+                dropdownMenu.classList.remove('show');
+            }, 50);
+        }
+
+        megamenu.addEventListener('mouseenter', openMenu);
+        megamenu.addEventListener('mouseleave', closeMenu);
+        dropdownMenu.addEventListener('mouseenter', openMenu);
+        dropdownMenu.addEventListener('mouseleave', closeMenu);
+    });
+
+});
+
+includeHTML('footer-container', '/Components/footer.html');
+includeHTML('whatsapp-container', '/Components/Whatsapp.html');
+
+/* ===== LÓGICA DEL CARRITO ===== */
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let lista = document.getElementById("lista-carrito");
+let total = 0;
+
+function renderCarrito() {
+
+    lista.innerHTML = "";
+    total = 0;
+
+    if (carrito.length === 0) {
+        lista.innerHTML = "<p>No hay productos en el carrito.</p>";
+        document.getElementById("total").textContent = "";
+        return;
+    }
+
+    carrito.forEach((p, index) => {
+        lista.innerHTML += `
+            <div class="producto-item">
+                <div class="info-producto">
+                    <span class="nombre-producto">${p.nombre}</span>
+                    <span class="precio-producto">$${p.precio.toLocaleString()}</span>
+                </div>
+
+                <button class="btn-eliminar" onclick="eliminarProducto(${index})">
+                    🗑
+                </button>
+            </div>
+        `;
+        total += p.precio;
+    });
+
+    document.getElementById("total").textContent =
+        "Total estimado: $" + total.toLocaleString();
+}
+
+function eliminarProducto(index) {
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    renderCarrito();
+}
+
+function vaciarCarrito() {
+    localStorage.removeItem("carrito");
+    carrito = [];
+    renderCarrito();
+}
+
+function enviarWhatsApp() {
+
+    if (carrito.length === 0) {
+        alert("El carrito está vacío.");
+        return;
+    }
+
+    let mensaje = "Hola, quiero cotizar los siguientes productos:%0A%0A";
+
+    carrito.forEach(p => {
+        mensaje += `- ${p.nombre} - $${p.precio}%0A`;
+    });
+
+    mensaje += `%0ATotal estimado: $${total}`;
+
+    window.open(`https://wa.me/573206825938?text=${mensaje}`, '_blank');
+}
+
+renderCarrito();
+</script>
+
+</body>
+</html>

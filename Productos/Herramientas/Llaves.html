@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Llave Ajustable 10 Pulgadas Urrea Acero Forjado</title>
+
+  <!-- ORDEN CORRECTO -->
+  <link rel="stylesheet" href="/Styles/Producto.css" />
+  <link rel="stylesheet" href="/Styles/Style.css">
+  <link rel="stylesheet" href="/Bootstrap/css/bootstrap.css">
+  <link rel="icon" type="image/png" href="/Images/ImagenFerreMax.jpeg">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar-container"></div>
+
+<h1 class="producto-martillo-title text-center mt-4">
+  Llave Ajustable 10 Pulgadas Urrea Acero Forjado
+</h1>
+
+<div class="producto-martillo-container container mt-4">
+  <div class="row">
+
+    <!-- Miniaturas -->
+    <div class="col-md-2 producto-martillo-thumbnails">
+      <img src="/Images/Herramientas/Llaves/Llave1.webp"
+           class="producto-martillo-thumbnail-img img-fluid mb-3"
+           onclick="cambiarImagenProducto(this)">
+
+      <img src="/Images/Herramientas/Llaves/Llave2.webp"
+           class="producto-martillo-thumbnail-img img-fluid"
+           onclick="cambiarImagenProducto(this)">
+    </div>
+
+    <!-- Imagen principal -->
+    <div class="col-md-5 text-center">
+      <img src="/Images/Herramientas/Llaves/Llave1.webp"
+           alt="Imagen principal de la llave ajustable"
+           class="producto-martillo-main-img img-fluid">
+    </div>
+
+    <!-- Detalles -->
+    <div class="col-md-5 producto-martillo-details">
+
+      <p><strong>Código:</strong> LLV-UR-10P-ACF</p>
+      <p>Valoración: ⭐⭐⭐⭐☆ (4.5 / 5.00)</p>
+
+      <p class="producto-martillo-price fs-3 fw-bold text-danger">
+        $4.000 <span style="font-size: 14px; color: #333;">Hoy</span>
+      </p>
+
+      <p><strong>Garantía:</strong> 6 Meses</p>
+      <p><strong>Envío:</strong> GRATIS a tu dirección o recoge en tienda</p>
+
+      <div class="contenedor-boton mt-3">
+        <button class="boton-agregar-ferremax"
+            onclick="agregarAlCarrito({
+                nombre: 'Llave Ajustable Urrea 10 pulgadas',
+                precio: 4000
+            })">
+            🛒 Agregar al carrito
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer-container"></div>
+<div id="whatsapp-container"></div>
+
+<!-- SCRIPTS -->
+<script src="/Bootstrap/js/bootstrap.bundle.js"></script>
+<script src="/js/Carrito.js"></script>
+
+<script>
+function cambiarImagenProducto(thumbnail) {
+  const mainImg = document.querySelector('.producto-martillo-main-img');
+  mainImg.src = thumbnail.src;
+  mainImg.alt = "Imagen del producto";
+}
+
+/* ===== CARGA DE COMPONENTES CORRECTA ===== */
+function includeHTML(id, url, callback) {
+    fetch(url)
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById(id).innerHTML = html;
+            if (callback) callback();
+        });
+}
+
+includeHTML('navbar-container', '/Components/navbar.html', function () {
+
+    // Activar megamenú
+    document.querySelectorAll('.megamenu').forEach(function (megamenu) {
+        const dropdownMenu = megamenu.querySelector('.dropdown-menu');
+        let menuTimeout;
+
+        function openMenu() {
+            clearTimeout(menuTimeout);
+            megamenu.classList.add('show');
+            dropdownMenu.classList.add('show');
+        }
+
+        function closeMenu() {
+            menuTimeout = setTimeout(() => {
+                megamenu.classList.remove('show');
+                dropdownMenu.classList.remove('show');
+            }, 50);
+        }
+
+        megamenu.addEventListener('mouseenter', openMenu);
+        megamenu.addEventListener('mouseleave', closeMenu);
+        dropdownMenu.addEventListener('mouseenter', openMenu);
+        dropdownMenu.addEventListener('mouseleave', closeMenu);
+    });
+
+});
+
+includeHTML('footer-container', '/Components/footer.html');
+includeHTML('whatsapp-container', '/Components/Whatsapp.html');
+</script>
+
+</body>
+</html>
